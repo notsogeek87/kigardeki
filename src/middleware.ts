@@ -40,6 +40,8 @@ export default auth((req) => {
 
   const requestHeaders = new Headers(req.headers);
   requestHeaders.set("x-nonce", nonce);
+  // Next.js extracts the script nonce from the incoming CSP during rendering.
+  requestHeaders.set("Content-Security-Policy", csp);
 
   const isPublic =
     PUBLIC_PATHS.includes(pathname) ||
